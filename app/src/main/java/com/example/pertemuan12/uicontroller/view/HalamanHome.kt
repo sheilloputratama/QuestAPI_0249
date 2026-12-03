@@ -1,6 +1,7 @@
-package com.example.pertemuan12.uicontroller.view
+package com.example.pertemuan12.view
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,15 +37,18 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pertemuan12.R
 import com.example.pertemuan12.modeldata.DataSiswa
 import com.example.pertemuan12.uicontroller.route.DestinasiHome
-import com.example.pertemuan12.uicontroller.viewmodel.HomeViewModel
-import com.example.pertemuan12.uicontroller.viewmodel.PenyediaViewModel
-import com.example.pertemuan12.uicontroller.viewmodel.StatusUiSiswa
+import com.example.pertemuan12.uicontroller.view.SiswaTopAppBar
+import com.example.pertemuan12.viewmodel.HomeViewModel
+import com.example.pertemuan12.uicontroller.viewmodel.provider.PenyediaViewModel
+import com.example.pertemuan12.viewmodel.StatusUiSiswa
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    // edit 2.3 tambahkan parameter navigateToItemEntry
+    //edit 1.1 : tambahkan parameter navigateToItemEntry
     navigateToItemEntry: () -> Unit,
+    //edit 2.4: tambahkan parameter navigateToItemUpdate
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -60,21 +64,21 @@ fun HomeScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
+                //edit 1.2 : event onClick
                 onClick = navigateToItemEntry,
                 shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.padding(
-                    dimensionResource(id = R.dimen.padding_large)
-                )
+                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = stringResource(R.string.entry_siswa)
                 )
             }
-        }
+        },
     ) { innerPadding ->
         HomeBody(
-            statusUISiswa = viewModel.listSiswa,
+            statusUiSiswa = viewModel.listSiswa,
+            onSiswaClick = navigateToItemUpdate,
             retryAction = viewModel::loadSiswa,
             modifier = modifier
                 .padding(innerPadding)
@@ -85,8 +89,9 @@ fun HomeScreen(
 
 @Composable
 fun HomeBody(
-    statusUISiswa: StatusUiSiswa,
-    // edit 2.3 tambahkan parameter onSiswaClick
+    statusUiSiswa: StatusUiSiswa,
+    //edit 2.3 tambahkan parameter onSiswaClick
+    onSiswaClick: (Int) -> Unit,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -94,11 +99,12 @@ fun HomeBody(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {
-        when (statusUISiswa) {
+        when (statusUiSiswa) {
             is StatusUiSiswa.Loading -> LoadingScreen()
-            // edit 2.5 : tambahkan event onSiswaClick
+            //edit 2.5 : tambahkan event onSiswaClick
             is StatusUiSiswa.Success -> DaftarSiswa(
-                itemSiswa = statusUISiswa.siswa,
+                itemSiswa = statusUiSiswa.siswa,
+                onSiswaClick = { onSiswaClick(it.id) }
             )
             is StatusUiSiswa.Error -> ErrorScreen(
                 retryAction,
@@ -137,7 +143,8 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun DaftarSiswa(
     itemSiswa: List<DataSiswa>,
-    // edit 2.3 tambahkan parameter onSiswaClick
+    //edit 2.1 : tambahkan parameter onSiswaClick
+    onSiswaClick: (DataSiswa) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = Modifier) {
@@ -145,10 +152,9 @@ fun DaftarSiswa(
             ItemSiswa(
                 siswa = person,
                 modifier = Modifier
-                    .padding(
-                        dimensionResource(id = R.dimen.padding_small)
-                    )
-                // edit 2.2 jadikan itemsiswa menjadi clickable
+                    .padding(dimensionResource(id = R.dimen.padding_small))
+                    //edit 2.2 jadikan itemsiswa menjadi clickable
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
@@ -164,9 +170,7 @@ fun ItemSiswa(
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
-            modifier = Modifier.padding(
-                dimensionResource(id = R.dimen.padding_large)
-            ),
+            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large)),
             verticalArrangement = Arrangement.spacedBy(
                 dimensionResource(id = R.dimen.padding_small)
             )
