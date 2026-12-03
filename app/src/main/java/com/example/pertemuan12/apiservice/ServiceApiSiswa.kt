@@ -1,6 +1,8 @@
 package com.example.pertemuan12.apiservice
 
 import com.example.pertemuan12.modeldata.DataSiswa
+import kotlinx.serialization.json.JsonElement
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -9,18 +11,34 @@ import retrofit2.http.PUT
 import retrofit2.http.Query
 
 interface ServiceApiSiswa {
-    @GET("bacaTeman.php")
+    @GET("bacateman.php")
     suspend fun getSiswa(): List<DataSiswa>
 
     @POST("insertTM.php")
-    suspend fun postSiswa(@Body dataSiswa: DataSiswa): retrofit2.Response<Void>
+    suspend fun postSiswa(@Body dataSiswa: DataSiswa): Response<Void>
 
-    @GET("baca1Teman.php/{id}")
-    suspend fun getSatuSiswa(@Query("id") id: Int): DataSiswa
+    @GET("bacateman1.php")
+    suspend fun getSatuSiswa(
+        @Query("id") id: Int,
+        @Query("id_teman") idTeman: Int = id,
+        @Query("idSiswa") idSiswa: Int = id,
+        @Query("id_siswa") idSiswaAlt: Int = id
+    ): JsonElement
 
-    @PUT("editTM.php/{id}")
-    suspend fun editSatuSiswa(@Query("id") id:Int,@Body dataSiswa: DataSiswa):retrofit2.Response<Void>
+    @PUT("editTM.php")
+    suspend fun editSatuSiswa(
+        @Body dataSiswa: DataSiswa,
+        @Query("id") id: Int,
+        @Query("id_teman") idTeman: Int = id,
+        @Query("idSiswa") idSiswa: Int = id,
+        @Query("id_siswa") idSiswaAlt: Int = id
+    ): Response<Void>
 
-    @DELETE("deleteTM.php/{id}")
-    suspend fun hapusSatuSiswa(@Query("id") id: Int):retrofit2.Response<Void>
+    @DELETE("deleteTM.php")
+    suspend fun hapusSatuSiswa(
+        @Query("id") id: Int,
+        @Query("id_teman") idTeman: Int = id,
+        @Query("idSiswa") idSiswa: Int = id,
+        @Query("id_siswa") idSiswaAlt: Int = id
+    ): Response<Void>
 }
