@@ -1,4 +1,4 @@
-package com.example.pertemuan12.uicontroller.viewmodel
+package com.example.pertemuan12.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
