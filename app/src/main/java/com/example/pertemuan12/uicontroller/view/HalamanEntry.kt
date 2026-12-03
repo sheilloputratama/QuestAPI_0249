@@ -1,4 +1,4 @@
-package com.example.pertemuan12.uicontroller.view
+package com.example.pertemuan12.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,10 +26,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pertemuan12.R
 import com.example.pertemuan12.uicontroller.route.DestinasiEntry
-import com.example.pertemuan12.uicontroller.viewmodel.DetailSiswa
-import com.example.pertemuan12.uicontroller.viewmodel.EntryViewModel
-import com.example.pertemuan12.uicontroller.viewmodel.PenyediaViewModel
-import com.example.pertemuan12.uicontroller.viewmodel.UIStateSiswa
+import com.example.pertemuan12.uicontroller.view.SiswaTopAppBar
+import com.example.pertemuan12.viewmodel.DetailSiswa
+import com.example.pertemuan12.viewmodel.EntryViewModel
+import com.example.pertemuan12.uicontroller.viewmodel.provider.PenyediaViewModel
+import com.example.pertemuan12.viewmodel.UIStateSiswa
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -77,12 +78,8 @@ fun EntrySiswaBody(
     modifier: Modifier = Modifier
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(
-            dimensionResource(id = R.dimen.padding_large)
-        ),
-        modifier = modifier.padding(
-            dimensionResource(id = R.dimen.padding_medium)
-        )
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_large)),
+        modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium))
     ) {
         FormTambahSiswa(
             detailSiswa = uiStateSiswa.detailSiswa,
@@ -109,9 +106,7 @@ fun FormTambahSiswa(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(
-            dimensionResource(id = R.dimen.padding_medium)
-        )
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
     ) {
         OutlinedTextField(
             value = detailSiswa.nama,
@@ -138,19 +133,14 @@ fun FormTambahSiswa(
             enabled = enabled,
             singleLine = true
         )
-
         if (enabled) {
             Text(
                 text = stringResource(R.string.required_field),
-                modifier = Modifier.padding(
-                    start = dimensionResource(id = R.dimen.padding_medium)
-                )
+                modifier = Modifier.padding(start = dimensionResource(id = R.dimen.padding_medium))
             )
         }
         HorizontalDivider(
-            modifier = Modifier.padding(
-                bottom = dimensionResource(R.dimen.padding_medium)
-            ),
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium)),
             thickness = dimensionResource(R.dimen.padding_small),
             color = DividerDefaults.color
         )
