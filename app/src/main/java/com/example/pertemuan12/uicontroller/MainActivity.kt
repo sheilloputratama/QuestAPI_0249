@@ -29,7 +29,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.pertemuan12.ui.theme.Pertemuan12Theme
-import com.example.pertemuan12.uicontroller.route.DataSiswaApp
 
 // Konstanta ini dipakai karena ACCESS_LOCAL_NETWORK baru ada mulai Android 17 (API 37).
 private const val ACCESS_LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
