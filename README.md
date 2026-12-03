@@ -4,3 +4,5 @@ pertemuan 13
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4b6fa6a5-bbe2-4c2c-81db-39aa2ef65eae" />
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d9ee8943-5fa3-457f-9c0f-51a95e46578a" />
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/fbef9648-e80b-47ae-b000-ffa99b10bdfd" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ccc7a4a5-18e9-45e7-8ebe-d462cd517a83" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bf37b169-45b2-46aa-bb61-b3909df0b81b" />
